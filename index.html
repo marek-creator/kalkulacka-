@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kalkulacka +</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rye&family=Cabin:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- header -->
+        <div class="header">
+            <h1>kalkulacka +</h1>
+            <p>vsetko je jednom mieste</p>
+        </div>
+
+        <!-- Main Tabs -->
+        <div class="tabs main-tabs">
+            <button class="tab active" onclick="switchMainTab('calculator')">kalkulacka</button>
+            <button class="tab" onclick="switchMainTab('ratio')">pomer</button>
+            <button class="tab" onclick="switchMainTab('fs22')">FS22</button>
+            <button class="tab" onclick="switchMainTab('production')">vyroba/predaj</button>
+            <button class="tab" onclick="switchMainTab('monbazou')">Mon Bazou</button>
+        </div>
+
+        <!-- calculator tabs -->
+        <div id="tab-calculator" class="section active">
+            <div class="card">
+                <div class="card-title"><span class="icon">🧮</span> Základná Kalkulačka</div>
+
+                <div class="calculator">
+                    <div class="calc-display" id="calc-display">0</div>
+
+                    <div class="calc-buttons">
+                        <button class="calc-btn" onclick="appendNumber('7')">7</button>
+                        <button class="calc-btn" onclick="appendNumber('8')">8</button>
+                        <button class="calc-btn" onclick="appendNumber('9')">9</button>
+                        <button class="calc-btn operator" onclick="setOperator('÷')">÷</button>
+
+                        <button class="calc-btn" onclick="appendNumber('4')">4</button>
+                        <button class="calc-btn" onclick="appendNumber('5')">5</button>
+                        <button class="calc-btn" onclick="appendNumber('6')">6</button>
+                        <button class="calc-btn operator" onclick="setOperator('×')">×</button>
+
+                        <button class="calc-btn" onclick="appendNumber('1')">1</button>
+                        <button class="calc-btn" onclick="appendNumber('2')">2</button>
+                        <button class="calc-btn" onclick="appendNumber('3')">3</button>
+                        <button class="calc-btn operator" onclick="setOperator('-')">-</button>
+
+                        <button class="calc-btn" onclick="appendNumber('0')">0</button>
+                        <button class="calc-btn" onclick="appendNumber('.')">.</button>
+                        <button class="calc-btn equals" onclick="calculate()">=</button>
+                        <button class="calc-btn operator" onclick="setOperator('+')">+</button>
+
+                        <button class="calc-btn clear" onclick="clearAll()">C</button>
+                        <button class="calc-btn clear" onclick="clearEntry()">CE</button>
+                        <button class="calc-btn backspace" onclick="backspace()">←</button>
+                    </div>
+                </div>
+
+                <div class="divider">- história -</div>
+
+                <div class="history">
+                    <div class="history-header">
+                        <span>posledne vypocty</span>
+                        <button class="clear-history-btn" onclick="clearHistory()">Vymazať</button>
+                    </div>
+                    <div id="calc-history" class="history-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ratio tab-->
+         <div id="tab-ratio" class="section">
+            <div class="card">
+                <div class="card-title"><span class="icon">📊</span> pomerova kalkulacka</div>
+
+                <h3 class="section-subtitle">zakladny pomer</h3>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Pomer A</label>
+                        <input type="number" id="ratio-a" value="1" oninput="calculateRatio()">
+                    </div>
+                    <div class="ratio-separator">:</div>
+                    <div class="input-group">
+                        <label>Pomer B</label>
+                        <input type="number" id="ratio-b" value="3" oninput="calculateRatio()">
+                    </div>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Ak A =</label>
+                        <input type="number" id="ratio-value-a" placeholder="Zadaj A" oninput="calculateRatioFromA()">
+                    </div>
+                    <div class="input-group">
+                        <label>→ B =</label>
+                        <input type="text" id="ratio-result-b" readonly>
+                    </div>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Ak B =</label>
+                        <input type="number" id="ratio-value-b" placeholder="Zadaj B" oninput="calculateRatioFromB()">
+                    </div>
+                    <div class="input-group">
+                        <label>→ A =</label>
+                        <input type="text" id="ratio-result-a" readonly>
+                    </div>
+                </div>
+
+                <div class="divider">- z čoho na čo -</div>
+
+                <h3 class="section-subtitle">Z čoho na čo</h3>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Máš</label>
+                        <input type="number" id="convert-has" value="100" oninput="calculateConversion()">
+                    </div>
+                    <div class="input-group">
+                        <label>Jednotka</label>
+                        <input type="text" id="convert-unit-from" value="jablk" oninput="calculateConversion()">
+                    </div>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Pomer (koľko vstup)</label>
+                        <input type="number" id="convert-ratio-from" value="10" oninput="calculateConversion()">
+                    </div>
+                    <div class="input-group">
+                        <label>Koľko výstup</label>
+                        <input type="number" id="convert-ratio-to" value="1" oninput="calculateConversion()">
+                    </div>
+                </div>
+
+                <div class="input-group full-width">
+                    <label>Jednotka výstupu</label>
+                    <input type="text" id="convert-unit-to" value="dźús" oninput="calculateConversion()">
+                </div>
+
+                <div class="result-box highlight">
+                    <div class="label">Výsledok</div>
+                    <div class="value" id="convert-result">10</div>
+                </div>
+
+                <div class="divider">- alebo naopak -</div>
+
+                <h3 class="section-subtitle">Koľko potrebujem</h3>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Potrebujem</label>
+                        <input type="number" id="convert-need" value="5" oninput="calculateNeeded()">
+                    </div>
+                    <div class="input-group">
+                        <label>Jednotka</label>
+                        <input type="text" id="convert-need-unit" value="džús" readonly>
+                    </div>
+                </div>
+
+                <div class="result-box highlight">
+                    <div class="label">Potrebné</div>
+                    <div class="value" id="convert-need-result">50</div>
+                </div>
+            </div>
+         </div>
+
+         <!-- FS22 TAB -->
+        <div id="tab-fs22" class="section">
+            <div class="card">
+                <div class="card-title"><span class="icon">🚜</span> FS22 - Výpočet zisku</div>
+
+                <div class="input-group">
+                    <label>Plodina</label>
+                    <select id="fs22-crop" onchange="loadCropDefaults()">
+                        <option value="custom">Vlastna</option>
+                        <option value="wheat" selected>Pšenica</option>
+                        <option value="corn">kukurica</option>
+                        <option value="canola">Repka</option>
+                        <option value="sunflower">Slnečnica</option>
+                        <option value="soybean">Sója</option>
+                        <option value="sugarbeet">Cukrová repa</option>
+                    </select>
+                </div>
+
+                <h3 class="section-subtitle">Príjmy</h3>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Úroda (L)</label>
+                        <input type="number" id="fs22-harvest" value="50000" oninput="calculateFS22()">
+                    </div>
+                    <div class="input-group">
+                        <label>Cena (€/1000L)</label>
+                        <input type="number" id="fs22-price" value="500" oninput="calculateFS22()">
+                    </div>
+                </div>
+
+                <div class="result-box">
+                    <div class="label">Prijem</div>
+                    <div class="value" id="fs22-income">25 000€</div>
+                </div>
+
+                <h3 class="section-subtitle">Náklady</h3>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>semienka (€)</label>
+                        <input type="number" id="fs22-seeds" value="500" oninput="calculateFS22()">
+                    </div>
+                    <div class="input-group">
+                        <label>Hnojivo (€)</label>
+                        <input type="number" id="fs22-fertilizer" value="800" oninput="calculateFS22()">
+                    </div>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Palivo (€)</label>
+                        <input type="number" id="fs22-fuel" value="300" oninput="calculateFS22()">
+                    </div>
+                    <div class="input-group">
+                        <label>Iné (€)</label>
+                        <input type="number" id="fs22-other" value="200" oninput="calculateFS22()">
+                    </div>
+                </div>
+
+                <div class="result-box">
+                    <div class="label">Celkove náklady</div>
+                    <div class="value" id="fs22-costs">1 800€</div>
+                </div>
+
+                <div class="divider">- Výsledpk -</div>
+
+                <div class="results-grid">
+                    <div class="result-box highlight">
+                        <div class="label">čistý zisk</div>
+                        <div class="value" id="fs22-profit">23 200</div>
+                    </div>
+                    <div class="result-box">
+                        <div class="label">Marža</div>
+                        <div class="value" id="fs22-margin">92.8%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Production TAB -->
+        <div id="tab-production" class="section">
+            <div class="card">
+                <div class="card-title"><span class="icon">💰</span> Výroba vs Predaj - čo sa oplatí?</div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Kategória</label>
+                        <select id="prod-category" onchange="loadProductionCategory()">
+                            <option value="fruit">ovocie</option>
+                            <option value="milk">mlieko</option>
+                            <option value="crops">plodiny</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>surovina</label>
+                        <select id="prod-material" onchange="loadProductionMaterial()">
+                            <option value="apples">jablká</option>
+                            <option value="grapes">hrozno</option>
+                            <option value="strawberries">jahody</option>
+                        </select>
+                    </div>
+                </div>
+
+                <h3 class="section-subtitle">Surovina</h3>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Máš (ks)</label>
+                        <input type="number" id="prod-amount" value="100" oninput="calculateProduction()">
+                    </div>
+                    <div class="input-group">
+                        <label>Cena (€/ks)</label>
+                        <input type="number" id="prod-price" value="5" oninput="calculateProduction()">
+                    </div>
+                </div>
+
+                <div class="result-box">
+                    <div class="label">Predaj suroviny</div>
+                    <div class="value" id="prod-sell-raw">500 €</div>
+                </div>
+
+                <h3 class="section-subtitle">Produkt</h3>
+                <div class="input-group">
+                    <label>Vyber produkt</label>
+                    <select id="prod-product" onchange="loadProductDefaults()">
+                        <option value="juice">Džús</option>
+                        <option value="compote">Kompót</option>
+                        <option value="cider">Cidér</option>
+                    </select>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Pomer (surovina)</label>
+                        <input type="number" id="prod-ratio-in" value="10" oninput="calculateProduction()">
+                    </div>
+                    <div class="ratio-separator">=</div>
+                    <div class="input-group">
+                        <label>Pomer (produkt)</label>
+                        <input type="number" id="prod-ratio-out" value="1" oninput="calculateProduction()">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Cena produktu (€/ks)</label>
+                    <input type="number" id="prod-product-price" value="80" oninput="calculateProduction()">
+                </div>
+
+                <div class="result-box">
+                    <div class="label">Vyrobśš</div>
+                    <div class="value" id="prod-makes">10 ks</div>
+                </div>
+
+                <div class="result-box">
+                    <div class="label">Predaj produktu</div>
+                    <div class="value" id="prod-sell-product">800 €</div>
+                </div>
+
+                <div class="divider">- výsledok -</div>
+
+                <div class="result-box highlight large">
+                    <div class="label" id="prod-conclusion-label">ROZDIEL</div>
+                    <div class="value" id="prod-difference">+300 €</div>
+                </div>
+
+                <div class="tip" id="prod-tip">
+                    <strong>Oplatí sa vyrobiť produkt</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- MON BAZOU TAB -->
+         <div id="tab-monbazou" class="section">
+            <!-- Sub Tabs -->
+             <div class="tabs sub-tabs">
+                <button class="tab active" onclick="switchMonBazouTab('syrup')">🍁 Sirup</button>
+                <button class="tab" onclick="switchMonBazouTab('wine')">🍷 Víno</button>
+                <button class="tab" onclick="switchMonBazouTab('blackmarket')">🏴‍☠️ Čierny trh</button>
+                <button class="tab" onclick="switchMonBazouTab('compare')">📊 Porovnanie</button>
+             </div>
+
+             <!-- SYRUP SUB TAB -->
+            <div id="subtab-syrup" class="subsection active">
+                <div class="card">
+                    <div class="card-title"><span class="icon">🍁</span> Federácia javorového sirupu</div>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>Počet barelov / deň</label>
+                            <input type="number" id="s-barrels" min="1" max="12" value="5" oninput="calcSyrup()">
+                        </div>
+                        <div class="input-group">
+                            <label>Počet dní predaja</label>
+                            <input type="number" id="s-days" min="1" value="7" oninput="calcSyrup()">
+                        </div>
+                    </div>
+
+                    <div class="divider">- Výsledky -</div>
+
+                    <div class="results-grid" id="syrup-results"></div>
+
+                    <div class="breakdown" id="syrup-breakdown"></div>
+
+                    <div class="tip">
+                        <strong>Tip:</strong> Platby sa kumulujú každú nedeľu - čím viac barelov predáš kaďý deň, tým vyšší týždenný prijem budeš mať!
+                    </div>
+                </div>
+            </div>
+            
+            <!-- WINE SUB-TAB -->
+            <div id="subtab-wine" class="subsection">
+                <div class="card">
+                    <div class="card-title"><span class="icon">🍷</span> Javorové víno – Bar Chansonnier</div>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>Počet sudov (keg)</label>
+                            <input type="number" id="w-kegs" min="1" value="3" oninput="calcWine()">
+                        </div>
+                        <div class="input-group">
+                            <label>Fľaše za sud</label>
+                            <input type="number" id="w-bottles" min="1" max="12" value="12" oninput="calcWine()">
+                        </div>
+                    </div>
+
+                    <div class="divider">— výsledky —</div>
+                    <div class="results-grid" id="wine-results"></div>
+
+                    <div class="tip">
+                        <strong>💡 Tip:</strong> 1 sud = 12 fliaš × $60 = <strong>$720</strong>. Fermentácia trvá ~4 dni.
+                    </div>
+                </div>
+            </div>
+
+            <!-- BLACK MARKET SUB-TAB -->
+            <div id="subtab-blackmarket" class="subsection">
+                <div class="card">
+                    <div class="card-title"><span class="icon">🏴‍☠️</span> Čierny trh – Big Island</div>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>Počet barelov</label>
+                            <input type="number" id="bm-barrels" min="1" max="12" value="6" oninput="calcBlackMarket()">
+                        </div>
+                        <div class="input-group">
+                            <label>Cena barelov (každý)</label>
+                            <input type="number" id="bm-barrel-cost" min="0" value="200" oninput="calcBlackMarket()">
+                        </div>
+                    </div>
+
+                    <div class="divider">— výsledky —</div>
+                    <div class="results-grid" id="bm-results"></div>
+
+                    <div class="tip">
+                        <strong>⚠️ Pozor:</strong> Na čiernom trhu dostaneš $2 000/barel okamžite, ale musíš si kúpiť nové barele ($200 ks).
+                    </div>
+                </div>
+            </div>
+
+            <!-- COMPARE SUB-TAB -->
+             <div id="subtab-compare" class="subsection">
+                <div class="card">
+                    <div class="card-title"><span class="icon">📊</span> Porovnanie metód</div>
+
+                    <div class="results-grid">
+                        <div class="result-box">
+                            <div class="label">Federácia (6 týždňov)</div>
+                            <div class="value">$1 200</div>
+                        </div>
+                        <div class="result-box highlight">
+                            <div class="label">Čierny trh (okamžite)</div>
+                            <div class="value">$1 800</div>
+                        </div>
+                        <div class="result-box">
+                            <div class="label">víno z 60L sirupu</div>
+                            <div class="value">$720</div>
+                        </div>
+                    </div>
+
+                    <div class="tip">
+                        <strong>Záver:</strong> Čierny trh dáva najviac peňazí okamžite ($1 800 zisk). Federácia je lepšia dlhodobo – platby sa kumulujú.
+                    </div>
+                </div>
+             </div>
+         </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
